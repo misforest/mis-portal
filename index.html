@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>林保署 MIS 入口網</title>
-<meta name="claude:search" content="機關資訊管理（MIS）服務的單一入口網站，以服務卡片集中連結資安新知、憑證管理與 AI 試用成果等內部系統。可依分類篩選、關鍵字搜尋，每張卡片列出功能、對象、更新頻率並可一鍵開啟或複製連結。深林綠搭配楓黃點綴，類似機關內網的服務目錄或 IT 入口頁。">
+<meta name="claude:search" content="機關資訊管理（MIS）服務的單一入口網站，以服務卡片集中連結資安新知、憑證管理、AI 試用成果與重大業務成果等內部系統。可依分類篩選、關鍵字搜尋，每張卡片列出功能、對象、更新頻率並可一鍵開啟或複製連結。深林綠搭配楓黃點綴，類似機關內網的服務目錄或 IT 入口頁。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +64,7 @@ a{color:var(--moss)}button,input{font:inherit;font-size:16px;color:inherit}butto
  <div>
   <span class="eyebrow">資訊科服務窗口</span>
   <h1>同仁要用的資訊服務，<br><em>一個入口</em>就找到。</h1>
-  <p class="sub">資安新知、系統維運與 AI 專案成果集中在這裡。搜尋關鍵字，或從下方服務目錄依分類進入。</p>
+  <p class="sub">資安新知、系統維運、AI 專案與業務成果集中在這裡。搜尋關鍵字，或從下方服務目錄依分類進入。</p>
   <form class="sbox" id="sform" role="search"><input id="q" type="search" placeholder="試試「憑證」「資安通報」「公文」…" aria-label="搜尋服務"><button>搜尋</button></form>
   <div class="hstat" id="hstat"></div>
  </div>
@@ -97,8 +97,8 @@ a{color:var(--moss)}button,input{font:inherit;font-size:16px;color:inherit}butto
 .chips button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff;font-weight:700}
 .chips button span{opacity:.7;margin-left:4px;font-size:13px}
 .found{color:var(--mute);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media(max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.grid{grid-template-columns:1fr}}
 .sc{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s,box-shadow .15s}
 .sc:hover{border-color:var(--moss);box-shadow:0 10px 26px #14532d22}
 .sc .top{padding:20px 20px 16px;color:#fff;background:var(--c);position:relative}
@@ -146,6 +146,7 @@ mark{background:#f0b14a66;color:inherit;border-radius:3px}
 const ICON={
  news:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
  cert:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.4"/></svg>',
+ chart:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6"/><rect x="11" y="7" width="3" height="10"/><rect x="16" y="4" width="3" height="13"/></svg>',
  doc:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
 };
 const S=[
@@ -160,7 +161,11 @@ const S=[
  {id:'doc',cat:'專案',name:'AI 公文代理人試用結果',c:'#7a4b12',url:'https://claude.ai/artifact/NjXPHQv9exV8ik2ZUhgEN7',
   desc:'鴻海 AI 公文代理人教育訓練後的試用問卷與公文實測彙整。',
   feat:['試用問卷滿意度與節省時間統計','實測紀錄結果與問題類別分析','逐筆實測摘要','可即時更新最新回覆'],
-  who:'主管與專案成員',freq:'按「更新資料」即時重算',kw:'公文 鴻海 代理人 試用 問卷 實測 教育訓練 AI'}
+  who:'主管與專案成員',freq:'按「更新資料」即時重算',kw:'公文 鴻海 代理人 試用 問卷 實測 教育訓練 AI'},
+ {id:'chart',cat:'專案',name:'重大業務成果',c:'#2f6e3a',url:'https://misforest.github.io/forest_project_results/',
+  desc:'林業保育署各業務組別的重要成果累計數據，以字卡呈現。',
+  feat:['字卡正面顯示各項目最新年度數值','點按翻面查看歷年完整資料','直接連線重要成果統計試算表','可按「立即更新」手動同步'],
+  who:'主管與各業務組',freq:'每 5 分鐘自動同步',kw:'業務成果 重大成果 統計 字卡 年度 數據 績效 林業'}
 ];
 const CATS=[['全部','全部'],['新知','資訊新知'],['維運','系統維運'],['專案','專案成果']];
 const $=id=>document.getElementById(id);
