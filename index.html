@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>林保署 MIS 入口網</title>
-<meta name="claude:search" content="機關資訊管理（MIS）服務的單一入口網站，以服務卡片集中連結 AI 入口網、資安新知、憑證管理、AI 試用成果與重大業務成果等內部系統。可依分類篩選、關鍵字搜尋，每張卡片列出功能、對象、更新頻率並可一鍵開啟或複製連結。深林綠搭配楓黃點綴，類似機關內網的服務目錄或 IT 入口頁。">
+<meta name="claude:search" content="機關資訊管理（MIS）服務的單一入口網站，以服務卡片集中連結 AI 入口網、AI 風險評估與內控、AI 工具狀況、資安新知、憑證管理、AI 試用成果與重大業務成果等內部系統。可依分類篩選、關鍵字搜尋，每張卡片列出功能、對象、更新頻率並可一鍵開啟或複製連結。深林綠搭配楓黃點綴，類似機關內網的服務目錄或 IT 入口頁。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
@@ -13,14 +13,16 @@
    PICTURE: 首屏山林剖面上的三座服務節點，網路線相連、燈號呼吸
    COLOUR and TYPE: 深林綠主場、苔綠支援、楓黃點出可用；Noto Sans TC，標題 Serif 900
    LAYOUT: 頁首 → 主視覺＋搜尋 → 分類篩選＋服務卡 → 使用說明 → 頁尾 */
-:root{color-scheme:light dark;--bg:light-dark(#f4f7f3,#0e1511);--card:light-dark(#fff,#16201a);--ink:light-dark(#17231b,#e5eee7);--mute:light-dark(#566a5c,#9cb0a2);--line:light-dark(#dbe4dc,#2a3a2f);--forest:#14532d;--moss:light-dark(#2f7d4b,#5cbf80);--leaf:light-dark(#e5f0e7,#1a2e21);--sun:#f0b14a}
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f3,#0e1511);--card:light-dark(#fff,#16201a);--ink:light-dark(#17231b,#e5eee7);--mute:light-dark(#566a5c,#9cb0a2);--line:light-dark(#dbe4dc,#2a3a2f);--forest:#14532d;--moss:light-dark(#2f7d4b,#5cbf80);--leaf:light-dark(#e5f0e7,#1a2e21);--sun:#f0b14a;--red:light-dark(#c4261d,#ff7b6e);--amb:light-dark(#b86e00,#f2a94a);--grn:light-dark(#1f7a45,#5cc985)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}h2{font-size:clamp(24px,3vw,32px);font-weight:900}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}h2{font-size:clamp(24px,3vw,32px);font-weight:900}h3{font-size:18px;font-weight:700}
 .band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
 a{color:var(--moss)}button,input{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.lead{color:var(--mute);margin:6px 0 18px;max-width:52em}.scroll{overflow-x:auto}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;white-space:nowrap;border:1px solid var(--line);background:var(--card)}.tag.tr{background:var(--leaf);color:var(--moss);border-color:transparent}
+[data-v]{display:none}body[data-view=home] [data-v~=home],body[data-view=risk] [data-v~=risk],body[data-view=aitools] [data-v~=aitools]{display:block}html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -34,12 +36,12 @@ a{color:var(--moss)}button,input{font:inherit;font-size:16px;color:inherit}butto
 .brand small{display:block;font-size:13px;opacity:.85;letter-spacing:.02em;line-height:1.3}.brand b{display:block;font:900 22px/1.15 "Noto Serif TC",serif}
 @media(max-width:600px){.brand{gap:10px}.brand .emb{width:38px;height:38px}.brand b{font-size:19px}.brand small{font-size:12px}}
 .links{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
-.links a{flex:none;color:#e3f0e6;text-decoration:none;padding:16px 10px;border-bottom:3px solid transparent;font-size:15px}.links a:hover{border-color:var(--sun);color:#fff}
-@media(max-width:760px){.nav .in{flex-wrap:wrap;gap:0}.links{margin-left:0;width:100%}.links a{padding:8px 10px}}
+.links a{flex:none;color:#e3f0e6;text-decoration:none;padding:16px 10px;border-bottom:3px solid transparent;font-size:15px}.links a:hover,.links a.cur{border-color:var(--sun);color:#fff}.links a.cur{font-weight:700}
+@media(max-width:1100px){.nav .in{flex-wrap:wrap;gap:0}.links{margin-left:0;width:100%}.links a{padding:8px 10px}}
 </style>
 <nav class="nav"><div class="in">
  <a class="brand" href="#top"><span class="emb"><img src="data:image/png;base64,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" alt="農業部林業及自然保育署署徽" width="33" height="32"></span><span><small>農業部林業及自然保育署</small><b>林保署 MIS 入口網</b></span></a>
- <div class="links"><a href="#svc">服務目錄</a><a href="#svc" data-jump="AI">AI 應用</a><a href="#svc" data-jump="新知">資訊新知</a><a href="#svc" data-jump="維運">系統維運</a><a href="#svc" data-jump="專案">專案成果</a><a href="#help">使用說明</a></div>
+ <div class="links"><a href="#svc">服務目錄</a><a href="#svc" data-jump="AI">AI 應用</a><a href="#svc" data-jump="新知">資訊新知</a><a href="#svc" data-jump="維運">系統維運</a><a href="#svc" data-jump="專案">專案成果</a><a href="#risk" data-nv="risk">AI 風險評估／內控／主權</a><a href="#aitools" data-nv="aitools">AI 工具狀況</a><a href="#help">使用說明</a></div>
 </div></nav>
 
 <style>
@@ -57,14 +59,14 @@ a{color:var(--moss)}button,input{font:inherit;font-size:16px;color:inherit}butto
 .scene{position:relative;aspect-ratio:16/11;align-self:stretch;min-height:260px}.scene svg{position:absolute;inset:0;width:100%;height:100%}
 .pulse{animation:pl 2.6s ease-in-out infinite}.pulse.d2{animation-delay:.8s}.pulse.d3{animation-delay:1.6s}
 @keyframes pl{0%,100%{opacity:.35}50%{opacity:1}}
-.flow{stroke-dasharray:6 8;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-28}}
+.hflow{stroke-dasharray:6 8;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-28}}
 @media(max-width:860px){.hg{grid-template-columns:1fr}.scene{order:2;aspect-ratio:16/9;min-height:200px}}
 </style>
-<header class="band hero" id="top"><div class="in hg">
+<header class="band hero" id="top" data-v="home"><div class="in hg">
  <div>
   <span class="eyebrow">資訊科服務窗口</span>
   <h1>同仁要用的資訊服務，<br><em>一個入口</em>就找到。</h1>
-  <p class="sub">AI 應用、資安新知、系統維運與業務成果集中在這裡。搜尋關鍵字，或從下方服務目錄依分類進入。</p>
+  <p class="sub">AI 應用與治理、資安新知、系統維運與業務成果集中在這裡。搜尋關鍵字，或從下方服務目錄依分類進入。</p>
   <form class="sbox" id="sform" role="search"><input id="q" type="search" placeholder="試試「憑證」「資安通報」「公文」…" aria-label="搜尋服務"><button>搜尋</button></form>
   <div class="hstat" id="hstat"></div>
  </div>
@@ -81,7 +83,7 @@ a{color:var(--moss)}button,input{font:inherit;font-size:16px;color:inherit}butto
    <path d="M0 270 110 200 200 250 320 170 430 240 560 190V385H0Z" fill="url(#m2)"/>
    <path d="M0 330 140 290 280 320 420 280 560 310V385H0Z" fill="#0d3a20"/>
    <use href="#tree" x="40" y="300"/><use href="#tree" x="70" y="312"/><use href="#tree" x="235" y="318"/><use href="#tree" x="505" y="296"/><use href="#tree" x="530" y="308"/><use href="#tree" x="365" y="300"/>
-   <path class="flow" d="M80 232 Q150 150 215 170 T350 150 T490 210" fill="none" stroke="#f0b14a" stroke-width="3" stroke-linecap="round"/>
+   <path class="hflow" d="M80 232 Q150 150 215 170 T350 150 T490 210" fill="none" stroke="#f0b14a" stroke-width="3" stroke-linecap="round"/>
    <circle cx="80" cy="214" r="40" fill="url(#glow)" class="pulse"/><circle cx="215" cy="158" r="40" fill="url(#glow)" class="pulse d2"/><circle cx="350" cy="134" r="40" fill="url(#glow)" class="pulse d3"/><circle cx="490" cy="194" r="40" fill="url(#glow)" class="pulse"/>
    <use href="#node" x="80" y="232"/><use href="#node" x="215" y="176"/><use href="#node" x="350" y="152"/><use href="#node" x="490" y="212"/>
    <circle cx="102" cy="204" r="4" fill="#f0b14a"/><circle cx="237" cy="148" r="4" fill="#f0b14a"/><circle cx="372" cy="124" r="4" fill="#f0b14a"/><circle cx="512" cy="184" r="4" fill="#f0b14a"/>
@@ -116,7 +118,7 @@ a{color:var(--moss)}button,input{font:inherit;font-size:16px;color:inherit}butto
 .empty button{margin-top:10px;min-height:44px;border:0;border-radius:10px;background:var(--forest);color:#fff;padding:0 18px}
 mark{background:#f0b14a66;color:inherit;border-radius:3px}
 </style>
-<section class="band" id="svc"><div class="in">
+<section class="band" id="svc" data-v="home"><div class="in">
  <h2>服務目錄</h2>
  <div class="tools"><div class="chips" id="chips" role="toolbar" aria-label="服務分類"></div><span class="found" id="found" aria-live="polite"></span></div>
  <div class="grid" id="grid"></div>
@@ -124,6 +126,241 @@ mark{background:#f0b14a66;color:inherit;border-radius:3px}
 </div></section>
 
 <style>
+.crumb{background:var(--card);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}.crumb .in{padding:12px 0;display:flex;gap:8px;align-items:center;font-size:15px}.crumb a{text-decoration:none;font-weight:700}.crumb span{color:var(--mute)}
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.rk-dash{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+@media(max-width:900px){.dash,.rk-dash{grid-template-columns:1fr}}
+.dc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.dc:hover{border-color:var(--moss);box-shadow:0 8px 22px #14532d1f}
+.dc .hd{display:flex;align-items:center;gap:12px}.dc .no{width:34px;height:34px;border-radius:10px;background:var(--forest);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+.dc h3{font-size:20px}.dc p{margin:0;color:var(--mute);font-size:15px}.dc .more{margin-top:auto;font-weight:700;color:var(--moss)}.rk-dash .dc p b{font-weight:700}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kp div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.kp b{display:block;font-size:26px;font-weight:900;line-height:1.1;color:var(--moss)}.kp span{font-size:13px;color:var(--mute)}
+.sub2{margin:34px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--moss);padding-bottom:6px}
+#risk div[data-sv]{display:none}body[data-sv=ov] #risk div[data-sv=ov],body[data-sv=assess] #risk div[data-sv=assess],body[data-sv=control] #risk div[data-sv=control],body[data-sv=sov] #risk div[data-sv=sov]{display:block}
+</style>
+<nav class="crumb" data-v="risk aitools" aria-label="目前位置"><div class="in"><a href="#top">← 首頁</a><span>/</span><b id="crumbT"></b><span id="crumbS" hidden></span></div></nav>
+<style>
+.rk-band{background:var(--leaf)}
+.rk-law{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 22px}
+.rk-law span{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--mute)}.rk-law b{color:var(--ink);font-weight:700}
+.rk-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-bottom:26px}
+.rk-kpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.rk-kpi b{display:block;font-size:30px;font-weight:900;line-height:1.1;color:var(--forest)}.rk-kpi span{font-size:14px;color:var(--mute)}
+:root:not([data-theme=light]) .rk-kpi b{color:light-dark(var(--forest),var(--moss))}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:0;border-top:3px solid var(--moss)}
+.tl li{position:relative;padding:18px 14px 12px 0}
+.tl li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--moss)}
+.tl li.done::before{background:var(--moss)}.tl li.now::before{background:var(--sun);border-color:var(--sun)}
+.tl time{font-weight:900;font-size:15px;display:block}.tl span{font-size:14px;color:var(--mute);display:block;margin-top:2px}.tl small{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;border-radius:99px;padding:0 8px;background:var(--card);border:1px solid var(--line)}
+.rk-two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px;align-items:start;margin-top:30px}
+.steps3{display:grid;gap:10px}.steps3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.steps3 i{font-style:normal;grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-weight:900}
+.steps3 p{margin:0;font-size:15px;color:var(--mute)}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.calc .q{margin-bottom:12px}.calc .q b{display:block;font-size:15px;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:40px;padding:0 14px;font-size:15px}.seg button[aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:#fff;font-weight:700}
+.mx{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:15px;text-align:center}
+.mx th,.mx td{border:1px solid var(--line);padding:7px 4px}.mx th{background:var(--bg);font-weight:700}
+.mx td.hit{outline:3px solid var(--sun);outline-offset:-3px;font-weight:900}
+.c甲{background:light-dark(#fde2df,#4a1f1b)}.c乙{background:light-dark(#fff0d6,#4a3512)}.c丙{background:light-dark(#e5f0e7,#1a2e21)}
+.verdict{border-radius:10px;padding:12px 14px;background:var(--bg);font-size:15px}.verdict b{font-size:18px}
+.verdict ul{margin:6px 0 0;padding-left:1.2em}
+.duty{width:100%;border-collapse:collapse;background:var(--card);font-size:15px;min-width:760px}
+.duty th,.duty td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+.duty th{background:var(--forest);color:#fff;font-weight:700;white-space:nowrap}.duty td:first-child{white-space:nowrap;font-weight:700;color:var(--moss)}
+.duty td small{display:block;color:var(--mute);margin-top:2px}
+.st{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 9px;white-space:nowrap}
+.st.ok{background:light-dark(#dcefe2,#1c3a26);color:var(--grn)}.st.go{background:light-dark(#fff0d6,#4a3512);color:var(--amb)}.st.todo{background:light-dark(#fde2df,#4a1f1b);color:var(--red)}
+.tblwrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto;margin-top:8px}
+.when{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin-top:8px}
+.when div{background:var(--card);border-left:4px solid var(--sun);border-radius:8px;padding:12px 14px;font-size:15px}
+.cases{width:100%;border-collapse:collapse;background:var(--card);font-size:15px;min-width:820px}
+.cases th,.cases td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}.cases th{background:var(--bg);font-weight:700;white-space:nowrap}.cases td:nth-child(2),.cases td:nth-child(3){white-space:nowrap}
+.lv{display:inline-block;min-width:3.2em;white-space:nowrap;text-align:center;font-weight:900;border-radius:6px;padding:0 6px}.lv.丙{background:light-dark(#e5f0e7,#1a2e21);color:var(--moss)}.lv.無{background:var(--bg);color:var(--mute);font-weight:700}
+.cf{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.pend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px;margin-top:8px}
+.pend div{background:var(--card);border:1px dashed var(--amb);border-radius:10px;padding:12px 14px;font-size:15px}.pend small{display:block;color:var(--mute)}
+.sys2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start;margin-top:8px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cmp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}.cmp b{display:block;margin-bottom:4px}.cmp span{color:var(--mute)}
+.flow{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}.flow li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px}.flow li b{color:var(--moss)}
+.scn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.scn .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.rg{display:grid;gap:8px}.rg div{font-size:14px}.rg b{display:block;margin-bottom:4px;font-size:14px}.rg .chips2{display:flex;flex-wrap:wrap;gap:4px}
+.chips2 span{font-size:13px;border-radius:6px;padding:1px 7px;background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.okv{display:inline-block;font-weight:900;color:var(--grn);background:light-dark(#dcefe2,#1c3a26);border-radius:8px;padding:2px 10px}
+@media(max-width:900px){.sys2,.cmp{grid-template-columns:1fr}}
+.cps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;margin-top:8px;align-items:start}
+.cps details{background:var(--card);border:1px solid var(--line);border-radius:10px}.cps summary{cursor:pointer;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;min-height:44px;align-items:center}.cps summary small{color:var(--mute);font-weight:400}
+.cps ul{list-style:none;margin:0;padding:0 14px 12px;display:grid;gap:8px;font-size:14px}.cps li b{display:block;font-weight:500;color:var(--ink)}.cps li span{color:var(--mute)}
+.lic{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:4px}.lic.s{background:light-dark(#fff0d6,#4a3512);color:var(--amb)}.lic.o{background:light-dark(#dcefe2,#1c3a26);color:var(--grn)}
+.ten{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ten span{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 11px}.ten b{color:var(--moss);margin-right:3px}
+@media(max-width:900px){.rk-two{grid-template-columns:1fr}}
+@media(max-width:600px){.rk-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.rk-kpi b{font-size:26px}.tl{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--moss);margin-left:7px}.tl li{padding:0 0 16px 18px}.tl li::before{top:2px;left:-9px}}
+</style>
+<section class="band rk-band" id="risk" data-v="risk"><div class="in">
+ <h2 id="rkH" style="margin-bottom:14px">AI 風險評估／內控／主權</h2>
+<div data-sv="ov">
+ <p class="lead" style="margin-top:-6px">依《人工智慧基本法》整理本署 AI 的風險評估（第 16、19 條）、內控管理要點的應配合事項，以及主權 AI 訓練語料釋出情形。點選下方類別查看細項。</p>
+ <div class="dash rk-dash">
+  <a class="dc" href="#risk-assess"><div class="hd"><span class="no">1</span><h3>風險評估</h3></div>
+   <div class="kp"><div><b id="ovA1">0</b><span>已完成評估</span></div><div><b id="ovA2">0</b><span>甲、乙類</span></div><div><b id="ovA3">0</b><span>待確認</span></div></div>
+   <p>政府自用 AI 依第 19 條填檢核表；所管產業 AI 依第 16 條登錄數位部檢核系統（1 項情境，非高風險）。</p><span class="more">查看評估結果 →</span></a>
+  <a class="dc" href="#risk-control"><div class="hd"><span class="no">2</span><h3>內控</h3></div>
+   <div class="kp"><div><b id="ovC1">0</b><span>應配合事項</span></div><div><b id="ovC2">0</b><span>已辦理</span></div><div><b id="ovC3">0</b><span>待補辦</span></div></div>
+   <p>農業部人工智慧應用內控管理要點（115.10.29）。下個期限 <b style="color:var(--ink)">116.01.14</b>：訂定使用規範或內控機制。</p><span class="more">查看應配合事項與進度 →</span></a>
+  <a class="dc" href="#risk-sov"><div class="hd"><span class="no">3</span><h3>主權 AI</h3></div>
+   <div class="kp"><div><b id="ovS1">0</b><span>可釋出語料</span></div><div><b id="ovS2">0</b><span>來源單位</span></div><div><b id="ovS3">0</b><span>主權授權</span></div></div>
+   <p>配合臺灣主權 AI 訓練語料庫，盤點本署可釋出的文本語料（115.10.07 奉核回復農業部）。</p><span class="more">查看語料清單 →</span></a>
+ </div>
+</div>
+<div data-sv="assess" id="risk-assess">
+ <div class="rk-kpi" id="rkKpi"></div>
+
+ <div class="rk-two">
+  <div>
+   <h3 style="margin-bottom:10px">檢核表怎麼填：三個步驟</h3>
+   <div class="steps3">
+    <div><i>1</i><b>盤點應用情境</b><p>系統名稱、用途與服務對象（對內或對外）、使用的 AI 技術、誰開發與部署、會影響哪些人。</p></div>
+    <div><i>2</i><b>識別核心風險</b><p>類型 0 資安與個資；類型一技術設計缺陷（偏見、錯誤訊息、不透明）；類型二部署後人機互動（過度依賴、遭濫用、網攻）；類型三社會與環境衝擊。任一類型為「是」，再判定嚴重程度與發生機率。</p></div>
+    <div><i>3</i><b>內控管理與應對</b><p>以「嚴重程度 × 發生機率」判定甲、乙、丙類，辦理對應的必辦措施，最後由系統與服務管理人和單位主管簽核。類型 0 為「是」時，橋接到既有資安維護計畫和個資管理制度處理。</p></div>
+   </div>
+   <h3 style="margin:22px 0 4px">什麼時候要填</h3>
+   <div class="when">
+    <div><b>規劃前</b><br>自行開發、委外建置或採購 AI 系統與服務之前</div>
+    <div><b>重大變更前</b><br>既有 AI 系統與服務發生重大功能變更</div>
+    <div><b>每年一次</b><br>持續使用的 AI 系統與服務，每年至少重新評估一次</div>
+   </div>
+  </div>
+  <div class="calc" id="calc">
+   <h3 style="margin-bottom:12px">風險類別試算</h3>
+   <div class="q"><b>嚴重程度（檢核項目 2.4）</b><div class="seg" data-k="s"><button type="button" data-val="非常嚴重">非常嚴重</button><button type="button" data-val="嚴重">嚴重</button><button type="button" data-val="一般">一般</button><button type="button" data-val="無">都不符合</button></div></div>
+   <div class="q"><b>發生機率（檢核項目 2.5）</b><div class="seg" data-k="p"><button type="button" data-val="高">高</button><button type="button" data-val="中">中</button><button type="button" data-val="低">低</button></div></div>
+   <table class="mx" id="mx"><thead><tr><th>嚴重程度＼機率</th><th>高</th><th>中</th><th>低</th></tr></thead><tbody></tbody></table>
+   <div class="verdict" id="verdict" aria-live="polite">選擇嚴重程度與發生機率，就會顯示類別與必辦措施。</div>
+  </div>
+ </div>
+
+ <div class="sub2" id="risk-list"><h3>本署已完成的風險評估（14 案）</h3><span style="color:var(--mute);font-size:14px">依各單位填報的檢核表整理</span></div>
+ <div class="tblwrap"><table class="cases">
+  <thead><tr><th>系統／服務</th><th>業管單位</th><th>服務對象</th><th>識別出的風險</th><th>綜合判定</th><th>已落實的內控措施</th></tr></thead>
+  <tbody id="caseB"></tbody>
+ </table></div>
+
+ <div class="sub2"><h3>專案清冊中尚待確認檢核表的案件</h3><span style="color:var(--mute);font-size:14px">依 115.10.27 專案清冊比對</span></div>
+ <p style="margin:0;color:var(--mute);font-size:15px">下列案件在本次檢核資料中未見風險評估檢核表。請業管單位確認是否已填報；尚未填報者，依要點第六點在規劃或建置前補填。生成式 AI 對外服務（如智慧客服）通常需特別注意 3.2 透明標示。</p>
+ <div class="pend" id="pend"></div>
+
+ <div class="sub2" id="risk-industry"><h3>所管產業 AI 風險情境（AI 基本法第 16 條）</h3><span style="color:var(--mute);font-size:14px">數位部 AI 風險管理措施檢核系統</span></div>
+ <div class="sys2">
+  <div>
+   <div class="cmp">
+    <div><b>政府自用 AI（第 19 條）</b><span>本署自己開發、委外或採購的 AI 系統，填「政府人工智慧應用風險評估檢核表」，就是上方的 14 案。</span></div>
+    <div><b>所管產業 AI（第 16 條）</b><span>本署以目的事業主管機關身分，盤點所管產業（造林及林產經營業）的 AI 應用情境，登錄到數位部檢核系統。</span></div>
+   </div>
+   <p style="margin:14px 0 0;font-size:15px">檢核系統依「人工智慧風險分類框架」分五個步驟：</p>
+   <ol class="flow"><li><b>1</b> 盤點應用情境</li><li><b>2</b> 識別風險（20 項）</li><li><b>3</b> 評估風險</li><li><b>4</b> 應對風險</li><li><b>5</b> 綜合判定：是否為高風險 AI 應用</li></ol>
+   <p style="margin:14px 0 0;font-size:15px;color:var(--mute)">本署辦理情形：115.11.24 依農業部資訊司通知開通帳號並登錄情境；簽會森林產業組後奉核。目前所管廠商的造林及伐採多以人工作業，可能運用 AI 的部分為伐採後的原木材積辨識，經識別尚無重大風險。</p>
+   <p style="margin:10px 0 0;font-size:15px"><a href="https://ai-risk-check.moda.gov.tw/" target="_blank" rel="noopener">前往 AI 風險管理措施檢核系統 →</a><span style="color:var(--mute);font-size:14px">（需先開通帳號）</span></p>
+  </div>
+  <div class="scn">
+   <div class="hd"><div><span class="tag tr">造林及林產經營業</span><h3 style="margin-top:6px">造材後整堆原木智慧辨識材積</h3></div><div style="text-align:right"><span class="okv">非高風險</span><div style="font-size:13px;color:var(--mute);margin-top:4px">v1 已提交｜115.11.24</div></div></div>
+   <dl class="kv"><dt>情境</dt><dd>現場檢尺人員在造材後的原木堆置現場，用行動裝置拍攝整堆原木，以 AI 影像辨識自動偵測原木材積。</dd><dt>AI 技術</dt><dd>AI 影像辨識</dd><dt>利害關係人</dt><dd>造林廠商、政府機關</dd><dt>判定理由</dt><dd>只用來輔助材積辨識，協助檢尺、材積調查、放行查驗及林產物管理，沒有危害性。</dd></dl>
+   <div class="rg" id="rg"></div>
+  </div>
+ </div>
+
+</div>
+<div data-sv="control" id="risk-control">
+ <div class="rk-law"><span><b>法源</b>　AI 基本法第 19 條（115.1.14 公布）</span><span><b>部頒要點</b>　農業部 115.10.29 農資字第 1150152732 號函</span><span><b>本署轉知</b>　115.11.13 林企字第 1152228328 號函</span><span><b>錄案執行</b>　保育企劃組資訊管理科</span></div>
+
+ <h3 style="margin-bottom:18px">法規期限與本署進度</h3>
+ <ol class="tl">
+  <li class="done"><time>115.01.14</time><span>AI 基本法公布施行</span></li>
+  <li class="done"><time>115.05.06</time><span>數位發展部說明檢核表與內控要點範本</span></li>
+  <li class="done"><time>115.06</time><span>各單位填報風險評估檢核表，陸續完成 14 案</span><small>已辦理</small></li>
+  <li class="done"><time>115.07.14</time><span>期限：完成已使用 AI 的風險評估（公布後 6 個月）</span></li>
+  <li class="done"><time>115.09.22</time><span>農業部函請盤點可釋出的主權 AI 訓練語料</span></li>
+  <li class="done"><time>115.10.07</time><span>主權 AI 語料盤點 38 項奉核，回復農業部</span><small>已辦理</small></li>
+  <li class="done"><time>115.10.27</time><span>本署彙整「全署 AI 應用委外（補助）專案清冊」13 案</span><small>已辦理</small></li>
+  <li class="done"><time>115.10.29</time><span>農業部訂定內控管理要點，即日生效</span></li>
+  <li class="done"><time>115.11.13</time><span>本署函轉要點，配合事項由資訊管理科錄案執行</span><small>已辦理</small></li>
+  <li class="done"><time>115.11.24</time><span>於數位部 AI 風險管理措施檢核系統登錄所管產業 AI 風險情境（第 16 條）</span><small>已辦理</small></li>
+  <li class="now"><time>116.01.14</time><span>期限：依業務性質訂定使用規範或內控機制（公布後 1 年）</span><small>持續辦理</small></li>
+ </ol>
+
+ <div class="sub2"><h3>內控管理要點：應配合事項與本署辦理情形</h3></div>
+ <div class="tblwrap"><table class="duty">
+  <thead><tr><th>要點</th><th>應配合事項</th><th>本署辦理情形</th><th>狀態</th></tr></thead>
+  <tbody>
+   <tr><td>第三點</td><td>依行政院風險管理及危機處理作業手冊，把 AI 風險管理與內控監督融入日常業務與決策（減併簡原則）</td><td>115.11.13 函轉各分署、處、組室；內控、資安、個資制度導入及教育訓練宣導由資訊管理科錄案執行</td><td><span class="st ok">已辦理</span></td></tr>
+   <tr><td>第四、五點</td><td>自行開發、委外或採購 AI，遵循 AI 基本法第 4 條七項原則；資安依資通安全管理法與機關資安維護計畫，個資依個資法事前評估</td><td>14 案中有 2 案勾選類型 0 資安及個資疑慮，依規定橋接本署既有資安維護計畫與個資管理機制處理</td><td><span class="st go">持續辦理</span></td></tr>
+   <tr><td>第六點</td><td>規劃前或重大功能變更時填具風險評估檢核表；持續使用者每年至少重新評估一次</td><td>已完成 14 案檢核表；專案清冊中另有 6 案在本次檢核資料中未見檢核表（見下方清單）；116 年起需辦理年度重新評估</td><td><span class="st todo">待補辦</span></td></tr>
+   <tr><td>第七至九點</td><td>依綜合判定辦理內控措施：甲、乙類 5 項全辦（乙類順序次於甲類）；丙類辦理 3.1 人類監督保留、3.2 透明標示</td><td>無甲、乙類；4 案丙類均已落實 3.1 與 3.2；10 案無顯著風險，其中 7 案仍自主保留人為覆核（集水區治理組 3 案更自主落實 3.1 至 3.5 全部措施）</td><td><span class="st ok">已辦理</span></td></tr>
+   <tr><td>第十點</td><td>發生甲類情事、演算法嚴重偏差、生成重大違法內容、資料外洩或損害民眾權益時，立即暫停功能、啟動人工備援；資安事件 1 小時內完成通報，其他依危機處理程序或召開會議處理</td><td>沿用本署既有資安事件通報及危機處理程序；各 AI 系統主政單位需確認自己的暫停與人工備援作法</td><td><span class="st go">持續辦理</span></td></tr>
+   <tr><td>第十一點</td><td>定期辦理並鼓勵同仁參與 AI 素養、資訊倫理及風險管理教育訓練</td><td>林保署 AI 入口網提供學習路徑、使用規範與使用紅綠燈；e 等公務園課程彙整於智安領航站</td><td><span class="st go">持續辦理</span></td></tr>
+   <tr><td>第十二點</td><td>內控機制由農業部定期檢視、滾動檢討</td><td>配合農業部不定期工作會議提報辦理情形</td><td><span class="st go">配合辦理</span></td></tr>
+  </tbody>
+ </table></div>
+
+</div>
+<div data-sv="sov" id="risk-sov">
+ <div class="sub2" id="sovereign"><h3>主權 AI 訓練語料釋出</h3><span style="color:var(--mute);font-size:14px">農業部 115.09.22 農資字第 1150152668 號函</span></div>
+ <p style="margin:0 0 12px;max-width:62em">行政院 115.6.23「國家人工智慧戰略特別委員會」把「擴大 AI 訓練語料釋出」列為優先任務。各部會配合數位發展部「建構臺灣主權 AI 訓練語料庫行動計畫」，盤點並釋出可供 AI 訓練、具臺灣文化價值的高品質文本語料。本署 115.9.23 請各組室、分署、處盤點，115.10.07 奉核後，把語料盤點調查表回復農業部。</p>
+ <div class="rk-kpi" id="cpKpi"></div>
+ <p style="margin:-14px 0 22px;font-size:14px;color:var(--mute);max-width:62em">Token 數換算：繁體中文在 GPT、Llama 3 等常見分詞器中，每個字約切成 1.0～1.5 個 token（含標點），本頁以每字 1.25 token 估算，3,200 萬字約為 4,000 萬 token。實際數量依訓練所用分詞器而定，正式提報前可用目標模型的分詞器實測抽樣檔案。</p>
+ <div class="sys2">
+  <div>
+   <h3 style="font-size:16px">盤點範圍：臺灣主權 AI 訓練語料庫十大文本資料類型</h3>
+   <div class="ten"><span><b>1</b>政府出版品</span><span><b>2</b>政府計畫／報告</span><span><b>3</b>委託研究報告</span><span><b>4</b>政策與施政文件</span><span><b>5</b>活動與宣傳文本</span><span><b>6</b>語言資源與詞彙</span><span><b>7</b>教育與學習資源</span><span><b>8</b>臺灣在地文化</span><span><b>9</b>互動式溝通語料（FAQ）</span><span><b>10</b>其他可供訓練文本</span></div>
+   <p style="margin:12px 0 0;font-size:15px;color:var(--mute)">優先盤點：機關享有著作財產權、機關出資或補助完成且具合法利用權利，以及著作財產權保護期間屆滿、已進入公共領域的著作。</p>
+  </div>
+  <div class="cmp">
+   <div><b>臺灣主權 AI 訓練語料授權條款 <span class="lic s">主權</span></b><span>專供 AI 訓練使用，訓練成果歸被授權人；被授權人須標示資料集與授權條款。本署 22 項採用。</span></div>
+   <div><b>政府資料開放授權條款 <span class="lic o">開放</span></b><span>一般政府開放資料授權，用途不限於 AI 訓練。本署 16 項採用。</span></div>
+  </div>
+ </div>
+ <h3 style="font-size:16px;margin:20px 0 0">本署可釋出語料清單（38 項，依來源單位）</h3>
+ <div class="cps" id="cps"></div>
+</div></div>
+</section>
+
+<style>
+.tl-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-bottom:22px}
+.tl-kpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.tl-kpi b{display:block;font-size:30px;font-weight:900;line-height:1.1;color:var(--moss)}.tl-kpi span{font-size:14px;color:var(--mute)}
+.tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+.tc .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tc h3{font-size:20px}.tc .seat{font-size:34px;font-weight:900;color:var(--forest);line-height:1}
+:root:not([data-theme=light]) .tc .seat{color:light-dark(var(--forest),var(--moss))}
+.tc .seat small{font-size:14px;font-weight:400;color:var(--mute);margin-left:4px}
+.due{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:10px;padding:8px 12px;font-size:14px}.due b{font-size:15px}
+.due.warn{background:light-dark(#fff0d6,#4a3512)}.due.hot{background:light-dark(#fde2df,#4a1f1b)}
+.bar2{height:8px;border-radius:99px;background:var(--leaf);overflow:hidden;display:flex}.bar2 i{display:block;height:100%}
+.legend{display:flex;gap:12px;font-size:13px;color:var(--mute)}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+.mtx{width:100%;border-collapse:collapse;background:var(--card);font-size:15px;min-width:640px}
+.mtx th,.mtx td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:center}.mtx th{background:var(--bg);font-weight:700}.mtx td:first-child,.mtx th:first-child{text-align:left;font-weight:700}
+.mtx td.z{color:var(--line)}.mtx td b{display:inline-block;min-width:1.8em;border-radius:6px;background:var(--leaf);color:var(--moss)}
+.finds{display:grid;gap:10px}.finds div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--amb);border-radius:10px;padding:12px 16px;font-size:15px}
+.finds div.r{border-left-color:var(--red)}.finds div.g{border-left-color:var(--grn)}.finds b{display:block;margin-bottom:2px}
+.seats{width:100%;border-collapse:collapse;background:var(--card);font-size:14px;min-width:760px}
+.seats th,.seats td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}.seats th{background:var(--bg);white-space:nowrap}.seats td{white-space:nowrap}
+.tfil{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tfil button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 13px;min-height:38px}.tfil button[aria-pressed=true]{background:var(--moss);color:#fff;border-color:var(--moss);font-weight:700}
+</style>
+<section class="band" id="aitools" data-v="aitools"><div class="in">
+ <h2>AI 工具狀況</h2>
+ <p class="lead">本署採購的 AI 工具授權、席次分布與續約時程。資料來源：資訊管理科 AI 工具彙整表（115.10.21）。依個資保護原則，使用者姓名已遮罩，登入帳號一律不公開。</p>
+ <div class="tl-kpi" id="tlKpi"></div>
+ <div class="tcards" id="tCards"></div>
+ <div class="sub2"><h3>重點發現與建議</h3></div>
+ <div class="finds" id="tFinds"></div>
+ <div class="sub2"><h3>各單位席次分布</h3><span style="color:var(--mute);font-size:14px">一層長官含處長、參議、簡任技正、專門委員</span></div>
+ <div class="tblwrap"><table class="mtx" id="tMtx"></table></div>
+ <div class="sub2"><h3>授權明細</h3><span style="color:var(--mute);font-size:14px">姓名已遮罩・帳號不公開</span></div>
+ <div class="tfil" id="tFil"></div>
+ <div class="tblwrap"><table class="seats"><thead><tr><th>單位</th><th>科／使用者</th><th>工具</th><th>方案</th><th>加入日</th><th>到期日</th><th>帳號類型</th><th>備註</th></tr></thead><tbody id="tSeat"></tbody></table></div>
+</div></section>
+
+<style>
+@media(max-width:600px){.tl-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.tl-kpi b{font-size:26px}}
 .help{background:var(--leaf)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
 @media(max-width:820px){.steps{grid-template-columns:1fr}}
@@ -131,7 +368,7 @@ mark{background:#f0b14a66;color:inherit;border-radius:3px}
 .steps b{display:block;font-size:17px;margin-bottom:4px}.steps p{margin:0;color:var(--mute);font-size:15px}
 .foot{background:#0f3f22;color:#cfe3d4;font-size:14px}.foot .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}.foot b{color:#fff}
 </style>
-<section class="band help" id="help"><div class="in">
+<section class="band help" id="help" data-v="home"><div class="in">
  <h2>使用說明</h2>
  <div class="steps">
   <div><b>找服務</b><p>在上方輸入關鍵字，或點分類標籤篩選；搜尋會比對服務名稱、功能與關鍵詞。</p></div>
@@ -147,10 +384,20 @@ const ICON={
  news:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
  cert:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.4"/></svg>',
  ai:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 14l1.2-4h1.6l1.2 4M10.5 12.5h3"/></svg>',
+ risk:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M7 7h10"/><path d="M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg>',
+ tools:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6M15 13h1"/></svg>',
  chart:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6"/><rect x="11" y="7" width="3" height="10"/><rect x="16" y="4" width="3" height="13"/></svg>',
  doc:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
 };
 const S=[
+ {id:'risk',cat:'AI',name:'AI 風險評估／內控／主權',c:'#1f4f3a',url:'#risk',
+  desc:'依人工智慧基本法辦理的本署 AI 風險評估、內控與主權 AI 語料釋出。',
+  feat:['14 案風險評估結果與風險類別試算','內控管理要點應配合事項與辦理進度','所管產業 AI 風險情境（第 16 條）','主權 AI 可釋出語料 38 項'],
+  who:'資訊科與各業管單位',freq:'依法規期程更新',kw:'風險評估 檢核表 內控 內控管理要點 AI基本法 第19條 第16條 甲類 乙類 丙類 主權 語料 人類監督 透明標示'},
+ {id:'tools',cat:'AI',name:'AI 工具狀況',c:'#355e3b',url:'#aitools',
+  desc:'本署採購的 AI 工具授權、席次分布與續約時程。',
+  feat:['各工具授權席次與最近到期日','帳號歸屬與續約建議','各單位席次分布','授權明細（姓名遮罩、帳號不公開）'],
+  who:'資訊科與主管',freq:'依 AI 工具彙整表更新',kw:'AI工具 ChatGPT Gamma Google Workspace GWS Canva 授權 席次 續約 到期 採購'},
  {id:'news',cat:'新知',name:'智安領航站',c:'#1f6a3c',url:'https://misforest.github.io/ai-security-news/',
   desc:'每日 AI 與資安新聞、課程、影片與法規的資訊同仁資源站。',
   feat:['國內外 AI／資安新聞精選與搜尋','資安院通報彙整，急迫警訊優先提醒','e等公務園+ AI 與資安課程','AI 講座影片與最新法規查詢'],
@@ -172,6 +419,7 @@ const S=[
   feat:['字卡正面顯示各項目最新年度數值','點按翻面查看歷年完整資料','直接連線重要成果統計試算表','可按「立即更新」手動同步'],
   who:'主管與各業務組',freq:'每 5 分鐘自動同步',kw:'業務成果 重大成果 統計 字卡 年度 數據 績效 林業'}
 ];
+const SITE='https://misforest.github.io/mis-portal/';
 const CATS=[['全部','全部'],['AI','AI 應用'],['新知','資訊新知'],['維運','系統維運'],['專案','專案成果']];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -183,7 +431,7 @@ const label=k=>CATS.find(c=>c[0]===k)[1];
 function render(){
  $('chips').innerHTML=CATS.map(([k,l])=>{const n=k==='全部'?S.filter(match).length:S.filter(s=>s.cat===k&&match(s)).length;return `<button type="button" data-k="${k}" aria-pressed="${k===cat}">${l}<span>${n}</span></button>`}).join('');
  const list=S.filter(s=>(cat==='全部'||s.cat===cat)&&match(s));
- $('grid').innerHTML=list.map(s=>`<article class="sc" style="--c:${s.c}"><div class="top"><span class="cat">${label(s.cat)}</span><span class="ic">${ICON[s.id]}</span><h3>${hl(s.name)}</h3><p>${hl(s.desc)}</p></div><div class="bd"><ul class="feat">${s.feat.map(f=>`<li>${hl(f)}</li>`).join('')}</ul><dl class="meta"><dt>服務對象</dt><dd>${esc(s.who)}</dd><dt>更新頻率</dt><dd>${esc(s.freq)}</dd></dl><div class="act"><a class="go" href="${s.url}" target="_blank" rel="noopener">開啟服務 →</a><button class="cp" type="button" data-u="${s.url}">複製連結</button></div></div></article>`).join('');
+ $('grid').innerHTML=list.map(s=>`<article class="sc" style="--c:${s.c}"><div class="top"><span class="cat">${label(s.cat)}</span><span class="ic">${ICON[s.id]}</span><h3>${hl(s.name)}</h3><p>${hl(s.desc)}</p></div><div class="bd"><ul class="feat">${s.feat.map(f=>`<li>${hl(f)}</li>`).join('')}</ul><dl class="meta"><dt>服務對象</dt><dd>${esc(s.who)}</dd><dt>更新頻率</dt><dd>${esc(s.freq)}</dd></dl><div class="act"><a class="go" href="${s.url}"${s.url[0]==="#"?"":" target=\"_blank\" rel=\"noopener\""}>${s.url[0]==="#"?"進入專區 →":"開啟服務 →"}</a><button class="cp" type="button" data-u="${s.url[0]==="#"?SITE+s.url:s.url}">複製連結</button></div></div></article>`).join('');
  $('empty').style.display=list.length?'none':'block';
  $('found').textContent=q?`「${q}」找到 ${list.length} 項服務`:`共 ${list.length} 項服務`;
 }
@@ -196,6 +444,104 @@ $('q').addEventListener('input',e=>{q=e.target.value.trim();render()});
 $('clr').addEventListener('click',()=>{q='';$('q').value='';cat='全部';render()});
 document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>{cat=a.dataset.jump;q='';$('q').value='';render()}));
 render();
+const VT={risk:'AI 風險評估／內控／主權',aitools:'AI 工具狀況'},SV={assess:'風險評估',control:'內控',sov:'主權 AI'};
+const route=()=>{const id=decodeURIComponent(location.hash.slice(1)),el=id&&document.getElementById(id),w=el&&el.closest('[data-v]');
+ let v=w?w.dataset.v.split(' ')[0]:'home';if(v!=='home'&&!VT[v])v='home';document.body.dataset.view=v;
+ let sv='ov';if(v==='risk'&&el&&id!=='risk'){const x=el.closest('[data-sv]');if(x)sv=x.dataset.sv}
+ document.body.dataset.sv=sv;$('rkH').textContent=sv==='ov'?VT.risk:SV[sv];
+ const ct=$('crumbT'),cs=$('crumbS');
+ if(v==='risk'&&sv!=='ov'){ct.innerHTML='<a href="#risk">'+VT.risk+'</a>';cs.hidden=false;cs.innerHTML='<span>/</span> <b>'+SV[sv]+'</b>'}else{ct.textContent=VT[v]||'';cs.hidden=true}
+ document.documentElement.style.scrollPaddingTop=(document.querySelector('.nav').offsetHeight+8)+'px';
+ document.querySelectorAll('.links a[data-nv]').forEach(a=>a.classList.toggle('cur',a.dataset.nv===v));
+ if(el&&!['top','risk','aitools','risk-assess','risk-control','risk-sov'].includes(id))el.scrollIntoView();else scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const CASES=[
+ {t:'生成式 AI（RAG）應用服務',u:'保育企劃組',o:'內部',r:'資安及個資、技術設計缺陷',lv:'丙',m:['3.1 人類監督','3.2 透明標示','資安個資橋接']},
+ {t:'AI 套裝軟體（ChatGPT、NotebookLM、Claude 等）',u:'保育企劃組',o:'內部',r:'技術設計缺陷（演算法偏見）',lv:'丙',m:['3.1 人類監督','3.2 透明標示']},
+ {t:'林火風險評估系統',u:'森林管理組',o:'對外公開',r:'技術設計缺陷（預測誤差、誤報漏報）',lv:'丙',m:['3.1 人類監督','3.2 透明標示']},
+ {t:'卓溪石平地區黑熊預警系統',u:'花蓮分署',o:'內部',r:'技術設計缺陷（辨識誤報漏報）',lv:'丙',m:['3.1 人類監督','3.2 透明標示']},
+ {t:'嘉明湖國家步道黑熊預警系統',u:'臺東分署',o:'內部',r:'技術設計缺陷，嚴重程度未達一般',lv:'無',m:['3.1 人類監督']},
+ {t:'大雪山地區台灣黑熊 AI 預警系統',u:'臺中分署',o:'內部',r:'未識別',lv:'無',m:['3.1 人類監督']},
+ {t:'阿里山林業鐵路 AI 辨識輔助偵測告警系統',u:'林鐵及文資處',o:'內部',r:'未識別',lv:'無',m:['3.1 人類監督','3.5 強化防護']},
+ {t:'林產系統造材後整堆原木智慧辨識材積調查模組',u:'森林產業組',o:'內部',r:'未識別',lv:'無',m:['3.1 人類監督','3.5 強化防護']},
+ {t:'航攝影像雲覆自動偵測之研究',u:'航遙測分署',o:'內部',r:'未識別',lv:'無',m:[]},
+ {t:'野生動物驅離防治系統應用',u:'保育管理組',o:'內部',r:'未識別',lv:'無',m:[]},
+ {t:'AI 錄音王（會議錄音轉文字）',u:'保育管理組',o:'內部',r:'資安及個資',lv:'無',m:['資安個資橋接']},
+ {t:'縣市管河川及排水整體改善計畫成效評估－AI 知識庫問答服務',u:'集水區治理組',o:'內部（跨機關）',r:'未識別',lv:'無',m:['3.1 人類監督','3.2 透明標示','3.3 明確警語','3.4 救濟機制','3.5 強化防護']},
+ {t:'縣市管河川及排水整體改善計畫成效評估－工程預算書 AI 輔助審查服務',u:'集水區治理組',o:'內部（跨機關）',r:'未識別',lv:'無',m:['3.1 人類監督','3.2 透明標示','3.3 明確警語','3.4 救濟機制','3.5 強化防護']},
+ {t:'縣市管河川及排水整體改善計畫成效評估－治理工程 AI 影像模擬服務',u:'集水區治理組',o:'內部（跨機關）',r:'未識別',lv:'無',m:['3.1 人類監督','3.2 透明標示','3.3 明確警語','3.4 救濟機制','3.5 強化防護']}];
+const PEND=[
+ ['AI 輔助林型土地覆蓋型判釋研究與三維圖資數化系統','保育企劃組','判別式','建置中'],
+ ['野生動物相片 AI 辨識系統專案計畫','保育管理組','判別式','執行中'],
+ ['社區林業計畫申辦資訊網（智慧客服）','保育管理組','生成式','建置中'],
+ ['山坡地開發利用回饋金管理系統（函釋 AI 小幫手知識庫）','森林產業組','生成式','執行中'],
+ ['林產管理資訊系統 AI 驅動智慧賦能計畫（AI 交談查詢）','森林產業組','生成式','執行中'],
+ ['堰塞湖天然壩處理技術蒐集研擬及可行性評估（AI 輔助與語意化管理工具）','集水區治理組','生成式','簽核中']];
+$('#caseB').innerHTML=CASES.map(c=>`<tr><td><b>${c.t}</b></td><td>${c.u}</td><td>${c.o}</td><td>${c.r}</td><td><span class="lv ${c.lv}">${c.lv==='無'?'無顯著風險':c.lv+'類'}</span></td><td>${c.m.length?`<div class="cf">${c.m.map(x=>`<span class="tag tr">${x}</span>`).join('')}</div>`:'<span style="color:var(--mute)">—</span>'}</td></tr>`).join('');
+$('#pend').innerHTML=PEND.map(([t,u,k,s])=>`<div><b>${t}</b><small>${u}｜${k} AI｜${s}</small></div>`).join('');
+const RK={done:CASES.length,ab:CASES.filter(c=>c.lv==='甲'||c.lv==='乙').length,c:CASES.filter(c=>c.lv==='丙').length,none:CASES.filter(c=>c.lv==='無').length,pend:PEND.length};
+$('#rkKpi').innerHTML=[[RK.done,'已完成風險評估'],[RK.ab,'甲類、乙類'],[RK.c,'丙類（3.1、3.2 均已落實）'],[RK.none,'無顯著風險'],[RK.pend,'清冊中待確認檢核表']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+const RISK20=[['A 技術設計','AI系統的安全漏洞與攻擊、缺乏透明性或可解釋性、AI行為偏離人類意圖與社會價值、AI具有危險的能力、影響隱私與違反個資法規、侵害智慧財產權疑慮、不公平的歧視或偏見、錯誤或誤導訊息'],['B 部署與人機互動','過度依賴與不安全使用、喪失人類自主性、生成違法內容、詐欺與深偽技術濫用、用於網路攻擊、AI自主代理之授權外行為'],['C 社會結構與環境','企業及國家間競爭秩序失衡、權力集中與利益分配不公平、不平等加劇及就業品質下降、人類創作價值受損、環境傷害、認知作戰與資訊主權']];
+$('#rg').innerHTML='<b style="font-size:15px">識別風險 20 項：全部為「否」</b>'+RISK20.map(([g,s])=>`<div><b>${g}</b><div class="chips2">${s.split('、').map((x,i)=>`<span>${g[0]}${i+1} ${x}</span>`).join('')}</div></div>`).join('');
+const CORPUS=[["本署", "委託研究報告（企劃相關）", "民國112年至115年", "約4~10個檔案", "無法估算", "主權"], ["本署", "政策與施政文件（TNFD在地操作指引）", "民國115年", "110頁", "約34,000字", "主權"], ["本署", "政府出版品（自然正向時代 不敗的投資-企業ESG參與永續山林生物多樣性行動手冊）", "民國115年", "218頁", "無法估算", "主權"], ["本署", "委託研究報告（企劃相關）", "民國112年至115年", "至少20個檔案(pdf)或書冊", "約100萬字以內", "開放"], ["本署", "研究報告（保育相關）", "民國92年至114年", "約 1.2 萬個檔案（87.2GB）", "無法估算", "開放"], ["本署", "政府出版品（年報）", "民國90年至113年", "24冊", "約2,181,912字", "開放"], ["本署", "政府出版品（原生植物繪本圖書）", "115年", "1冊", "3,000字", "主權"], ["本署", "政府出版品（漂流木處理手冊）", "114年至115年", "1冊", "25,000字", "主權"], ["本署", "研究報告（臺灣原生植物應用於行道樹及校園植物之研究）", "112年-113年", "—", "89,530字", "主權"], ["本署", "活動與宣傳文本（山林知事村熱門路線全攻略）", "民國114年", "8 篇，僅授權文字", "約3萬字", "主權"], ["本署", "活動與宣傳文本（山岳百科登山計畫書）", "民國113年", "10 篇，僅授權文字", "約3.5萬字", "主權"], ["本署", "森林育樂委託研究報告", "民國112至114年", "約13MB", "約2.5萬字", "主權"], ["本署", "集水區治理委託研究報告", "民國106年至115年", "約15個檔案(pdf或word)", "無法估算", "主權"], ["新竹分署", "委託研究報告", "民國87年-115年", "99冊", "約500萬字以內", "主權"], ["新竹分署", "森林經營公開資訊", "民國110年至115年", "30冊", "約50萬字以內", "主權"], ["臺中分署", "森林經營公開資訊", "民國111年至115年6月", "15則", "約17萬", "主權"], ["臺中分署", "新聞稿", "民國112年至115年8月", "452則", "約41萬字", "主權"], ["南投分署", "委託研究報告", "民國113年", "22頁", "約1萬字", "主權"], ["南投分署", "森林經營公開資訊", "民國110年至115年", "21冊", "約20萬字以內", "主權"], ["嘉義分署", "教材（資安及AI相關）", "民國115年", "4冊", "約3萬字", "主權"], ["屏東分署", "地方文史資料（跨地域的森林 竹頭角、美濃雙溪與植物命名的記憶）", "昭和10年-現代", "188頁", "約3299字", "主權"], ["屏東分署", "地方文史資料（不馴之森 雙流林業紀事）", "1965-現代", "281頁", "約7067字", "主權"], ["屏東分署", "地方文史資料（恆春半島的植物秘境 高士佛）", "1946-現代", "168頁", "約40206字", "主權"], ["臺東分署", "森林經營公開資訊", "民國111年至115年", "34冊", "約100萬字以內", "開放"], ["臺東分署", "委託研究報告", "民國79年至114年", "54冊", "約300萬字(部分報告為掃描檔)", "開放"], ["臺東分署", "機關預算及決算", "民國102年至116年", "約30個檔案(pdf)", "約100萬字以內", "開放"], ["花蓮分署", "森林經營公開資訊", "民國111年至115年6月", "15則", "約20萬字", "開放"], ["花蓮分署", "機關預算及決算", "民國102年至116年", "約30個檔案(pdf)", "約100萬字", "開放"], ["花蓮分署", "委託研究報告", "民國100年至113年", "63則", "約300萬字", "開放"], ["花蓮分署", "新聞稿", "民國112年至115年", "520則", "約100萬字", "開放"], ["宜蘭分署", "新聞稿", "民國112年至115年8月", "553則", "約41萬字", "主權"], ["航遙測分署", "施政計畫-國家航遙測飛機更新計畫", "民國109年至118年", "1個檔案(PDF)", "約12萬字", "開放"], ["航遙測分署", "研究計畫成果", "民國91年至114年", "39個檔案(PDF)", "約400萬字", "開放"], ["航遙測分署", "叢刊", "民國47年至110年", "153個檔案(PDF)", "約750萬字", "開放"], ["航遙測分署", "新聞稿", "民國112年至115年", "28個檔案(word.pdf)", "約3萬字", "開放"], ["航遙測分署", "公務員培訓課程", "民國114年至115年", "3個檔案(PPT)", "約1萬字", "開放"], ["航遙測分署", "常見問答FAQ", "民國115年", "2個檔案(PDF)", "約3萬字", "開放"], ["林鐵及文資處", "歷史文獻", "民國元年至115年", "4冊", "逾20萬字", "主權"]];
+{const by={};CORPUS.forEach(r=>(by[r[0]]=by[r[0]]||[]).push(r));
+$('#cps').innerHTML=Object.entries(by).map(([u,l])=>`<details><summary>${u}<small>${l.length} 項</small></summary><ul>${l.map(r=>`<li><b>${r[1]}<span class="lic ${r[5]==='主權'?'s':'o'}">${r[5]}</span></b><span>${r[2]}｜${r[3]}｜${r[4]}</span></li>`).join('')}</ul></details>`).join('');
+const nS=CORPUS.filter(r=>r[5]==='主權').length;
+$('#cpKpi').innerHTML=[[CORPUS.length,'可釋出語料項目'],[Object.keys(by).length,'來源單位'],[nS,'採主權 AI 訓練語料授權'],[CORPUS.length-nS,'採政府資料開放授權'],['約 3,200 萬','可估算字數（另 4 項無法估算）'],['約 4,000 萬','估算 token 數（約 3,200 萬～4,800 萬）']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');}
+const MX={非常嚴重:{高:'甲',中:'甲',低:'乙'},嚴重:{高:'甲',中:'乙',低:'丙'},一般:{高:'乙',中:'丙',低:'丙'}};
+const MEAS=[['3.1','人類監督保留：保留人為介入與最終覆核，不得完全由 AI 自動裁決'],['3.2','透明標示：於顯著處標示「本內容由人工智慧輔助／生成」'],['3.3','明確警語：明確標示注意事項或警語'],['3.4','建立救濟機制：提供申訴管道、決策解釋與權益救濟流程'],['3.5','強化防護：在採購契約或規格中加重資安、資料治理與防範偏見要求']];
+const rsel={s:'',p:''};
+const drawMx=()=>{$('#mx tbody').innerHTML=Object.entries(MX).map(([s,r])=>`<tr><th>${s}</th>${['高','中','低'].map(p=>`<td class="c${r[p]}${rsel.s===s&&rsel.p===p?' hit':''}">${r[p]}</td>`).join('')}</tr>`).join('');
+ document.querySelectorAll('#calc .seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',rsel[g.dataset.k]===b.dataset.val)));
+ const v=$('#verdict');
+ if(rsel.s==='無'){v.innerHTML='<b>無顯著風險</b><br>2.4 嚴重程度都不符合（或 2.1 至 2.3 都為「否」）時，不需判定類別。仍建議保留人為覆核，並每年重新評估。';return}
+ if(!rsel.s||!rsel.p){v.textContent='選擇嚴重程度與發生機率，就會顯示類別與必辦措施。';return}
+ const c=MX[rsel.s][rsel.p],need=c==='丙'?MEAS.slice(0,2):MEAS;
+ v.innerHTML=`<b>${c}類</b>　${c==='甲'?'5 項內控措施全部必辦，並優先處理。':c==='乙'?'5 項內控措施全部必辦，落實順序次於甲類。':'必辦 3.1 與 3.2。'}<ul>${need.map(([k,t])=>`<li><b style="font-size:15px">${k}</b> ${t}</li>`).join('')}</ul><div style="margin-top:6px;font-size:14px;color:var(--mute)">確實不適用的必辦項目（例如不涉決策或不產出內容），可勾選「不適用」並寫明理由。</div>`};
+drawMx();
+$('#calc').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.dataset.k;rsel[k]=rsel[k]===b.dataset.val?'':b.dataset.val;drawMx()});
+{const st=[...document.querySelectorAll('#risk-control .duty .st')];
+$('#ovA1').textContent=RK.done;$('#ovA2').textContent=RK.ab;$('#ovA3').textContent=RK.pend;
+$('#ovC1').textContent=st.length;$('#ovC2').textContent=st.filter(x=>x.classList.contains('ok')).length;$('#ovC3').textContent=st.filter(x=>x.classList.contains('todo')).length;
+$('#ovS1').textContent=CORPUS.length;$('#ovS2').textContent=new Set(CORPUS.map(r=>r[0])).size;$('#ovS3').textContent=CORPUS.filter(r=>r[5]==='主權').length;}
+const TOOLS=[["人事室", "", "Canva", "Pro", "2026-01-03", "2027-01-03", "", "個人自購，日期為概估"], ["森林管理組", "", "Canva", "Pro", "2026-06-15", "2027-06-15", "", "個人自購，日期為概估"], ["一層長官", "處長 汪○○", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["一層長官", "參議 林○○", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["一層長官", "簡任技正 丁○○", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["一層長官", "簡任技正 黃○○", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["一層長官", "簡任技正 翁○○", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["一層長官", "專門委員 曾○", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["一層長官", "專門委員 張○○", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["一層長官", "專門委員 康○○", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "機關", ""], ["一層長官", "國會聯絡小組", "ChatGPT", "Business", "2026-07-24", "2027-05-15", "個人信箱", ""], ["人事室", "", "ChatGPT", "Business", "", "2027-05-15", "個人信箱", ""], ["保育企劃組", "保育規劃科", "ChatGPT", "Business", "", "2027-05-15", "個人信箱", ""], ["保育企劃組", "資訊管理科", "ChatGPT", "Business", "", "2027-05-15", "個人信箱", ""], ["保育企劃組", "調查科", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["保育企劃組", "法治科", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["保育企劃組", "森規科", "ChatGPT", "Business", "2026-07-24", "2027-05-15", "個人信箱", ""], ["保育企劃組", "", "ChatGPT", "Business", "2026-10-22", "2027-05-15", "個人信箱", ""], ["保育管理組", "棲地保育科", "ChatGPT", "Business", "2026-06-26", "2027-05-15", "個人信箱", ""], ["保育管理組", "野生物保育科", "ChatGPT", "Business", "2026-06-26", "2027-05-15", "個人信箱", ""], ["保育管理組", "社區保育科", "ChatGPT", "Business", "2026-06-26", "2027-05-15", "個人信箱", ""], ["保育管理組", "野生物管理科", "ChatGPT", "Business", "2026-06-26", "2027-05-15", "個人信箱", ""], ["秘書室", "文書研考科", "ChatGPT", "Business", "", "2027-05-15", "個人信箱", ""], ["森林育樂組", "遊憩發展科", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["森林育樂組", "設施管理科", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["森林育樂組", "軌道營運科", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["森林育樂組", "經營服務科", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["森林產業組", "林產利用科", "ChatGPT", "Business", "", "2027-05-15", "個人信箱", ""], ["森林產業組", "產銷輔導科", "ChatGPT", "Business", "", "2027-05-15", "個人信箱", ""], ["森林產業組", "樹木保護科", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["森林管理組", "推廣傳播科", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["森林管理組", "森林保護科", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["森林管理組", "林地管理科", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["森林管理組", "保安林科", "ChatGPT", "Business", "2026-06-18", "2027-05-15", "個人信箱", ""], ["集水區治理組", "工程管理科", "ChatGPT", "Business", "", "2027-05-15", "個人信箱", ""], ["集水區治理組", "治理工程科", "ChatGPT", "Business", "2026-09-26", "2027-05-15", "個人信箱", ""], ["集水區治理組", "林道營建科", "ChatGPT", "Business", "2026-09-26", "2027-05-15", "個人信箱", ""], ["一層長官", "處長 汪○○", "Gamma", "Team", "2026-06-18", "2027-04-30", "個人信箱", "已邀請，未加入"], ["保育企劃組", "", "Gamma", "Team", "", "2027-04-30", "個人信箱", ""], ["保育管理組", "", "Gamma", "Team", "", "2027-04-30", "個人信箱", ""], ["政風室", "", "Gamma", "Team", "", "2027-04-30", "個人信箱", ""], ["秘書室", "", "Gamma", "Team", "", "2027-04-30", "個人信箱", ""], ["森林育樂組", "", "Gamma", "Team", "", "2027-04-30", "個人信箱", ""], ["森林產業組", "", "Gamma", "Team", "", "2027-04-30", "個人信箱", ""], ["森林管理組", "", "Gamma", "Team", "", "2027-04-30", "個人信箱", ""], ["集水區治理組", "", "Gamma", "Team", "", "2027-04-30", "個人信箱", ""], ["南投分署", "天池山莊", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["新竹分署", "九九山莊", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["臺東分署", "嘉明湖山屋", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["屏東分署", "檜谷山莊", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["宜蘭分署", "太平山訂房系統", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["保育企劃組", "森林規劃科", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["保育企劃組", "資訊管理科", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["保育企劃組", "保育規劃科", "Google Workspace", "Standard", "", "2027-07-02", "機關", ""], ["保育企劃組", "資源調查科", "Google Workspace", "Standard", "", "2027-07-02", "機關", ""], ["保育企劃組", "法制科", "Google Workspace", "Standard", "", "2027-07-02", "機關", ""], ["保育管理組", "", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["其他", "出國專用", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["秘書室", "文書研考科", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["秘書室", "黃○○", "Google Workspace", "Standard", "", "2027-07-07", "機關", ""], ["一層長官", "處長 汪○○", "Google Workspace", "Standard", "", "2027-07-07", "機關", ""], ["森林管理組", "林地管理科", "Google Workspace", "Standard", "2026-07-13", "2027-07-07", "機關", ""], ["森林管理組", "森林保護科", "Google Workspace", "Standard", "2026-07-13", "2027-07-07", "機關", ""], ["森林管理組", "保安林科", "Google Workspace", "Standard", "2026-07-13", "2027-07-07", "機關", ""], ["森林管理組", "推廣傳播科", "Google Workspace", "Standard", "2026-07-13", "2027-07-07", "機關", ""], ["署本部", "山林悠遊網", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["署本部", "臺灣木材網", "Google Workspace", "Standard", "", "2027-03-11", "機關", ""], ["一層長官", "簡任技正 翁○○", "Google Workspace", "Standard", "2026-07-07", "2027-03-11", "機關", ""], ["集水區治理組", "工程管理科", "Google Workspace", "Standard", "2026-10-16", "2027-03-11", "機關", ""]];
+{const TC={'ChatGPT':'#10a37f','Gamma':'#7c5cff','Google Workspace':'#4285f4','Canva':'#00c4cc'};
+const TD={'ChatGPT':'生成式 AI 對話與文書助理','Gamma':'AI 簡報與文件產生','Google Workspace':'雲端協作（郵件、文件、雲端硬碟）','Canva':'AI 設計與視覺製作'};
+const today=new Date();today.setHours(0,0,0,0);const days=d=>Math.round((new Date(d)-today)/864e5);
+const fmt=d=>d?d.replace(/-/g,'.'):'—';
+const by={};TOOLS.forEach(r=>(by[r[2]]=by[r[2]]||[]).push(r));
+const names=Object.keys(by).sort((x,y)=>by[y].length-by[x].length);
+const exps=[...new Set(TOOLS.map(r=>r[5]).filter(Boolean))].sort();const next=exps.find(d=>days(d)>=0);
+const units=new Set(TOOLS.map(r=>r[0]));
+const personal=TOOLS.filter(r=>r[6]==='個人信箱').length;
+$('#tlKpi').innerHTML=[[TOOLS.length,'授權席次'],[names.length,'工具'],[units.size,'使用單位'],[next?days(next):'—','天後最近到期（'+fmt(next)+'）'],[personal,'席使用個人信箱帳號']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+$('#tCards').innerHTML=names.map(n=>{const l=by[n];const ex=[...new Set(l.map(r=>r[5]))].sort();const plan=[...new Set(l.map(r=>r[3]))].join('、');
+ const u=new Set(l.map(r=>r[0])).size;const pr=l.filter(r=>r[6]==='個人信箱').length,ag=l.filter(r=>r[6]==='機關').length,na=l.length-pr-ag;
+ return `<article class="tc"><div class="hd"><h3>${n}</h3><span class="tag">${plan}</span></div><p style="margin:0;color:var(--mute);font-size:14px">${TD[n]||''}</p><div class="seat">${l.length}<small>席・${u} 個單位</small></div>
+ ${ex.map(d=>{const k=days(d);const c=l.filter(r=>r[5]===d).length;return `<div class="due ${k<60?'hot':k<120?'warn':''}"><span>到期 <b>${fmt(d)}</b>${ex.length>1?`（${c} 席）`:''}</span><b>${k>=0?k+' 天':'已到期'}</b></div>`}).join('')}
+ <div class="bar2">${pr?`<i style="width:${pr/l.length*100}%;background:var(--amb)"></i>`:''}${ag?`<i style="width:${ag/l.length*100}%;background:var(--grn)"></i>`:''}${na?`<i style="width:${na/l.length*100}%;background:var(--line)"></i>`:''}</div>
+ <div class="legend">${ag?`<span style="--c:var(--grn)">機關帳號 ${ag}</span>`:''}${pr?`<span style="--c:var(--amb)">個人信箱 ${pr}</span>`:''}${na?`<span style="--c:var(--line)">個人自購 ${na}</span>`:''}</div></article>`}).join('');
+const noJoin=TOOLS.filter(r=>!r[4]).length,self=TOOLS.filter(r=>r[7].includes('個人自購')),pend=TOOLS.filter(r=>r[7].includes('未加入'));
+const gwsDue=(by['Google Workspace']||[]).filter(r=>r[5]===exps.find(d=>(by['Google Workspace']||[]).some(x=>x[5]===d)));
+const F=[
+ ['r','帳號歸屬：'+personal+' 席以個人信箱註冊',`ChatGPT 與 Gamma 的團隊席次多以 gmail 等個人信箱登入，只有 ${TOOLS.filter(r=>r[2]==='ChatGPT'&&r[6]==='機關').length} 席使用機關信箱。人員異動時帳號與對話紀錄不易交接，建議逐步改用機關信箱，並由管理員集中管理成員。`],
+ ['', '續約時程：最快 '+fmt(next)+' 到期',`依到期日排序：${exps.map(d=>fmt(d)+'（'+TOOLS.filter(r=>r[5]===d).map(r=>r[2]).filter((v,i,a)=>a.indexOf(v)===i).join('、')+'）').join('、')}。建議在到期前 2 個月完成續約簽辦與經費確認，Google Workspace 有 ${gwsDue.length} 席最先到期。`],
+ ['', '個人自購：'+self.length+' 席 Canva Pro',`${[...new Set(self.map(r=>r[0]))].join('、')} 的 Canva Pro 為個人自行購買，到期日為概估。建議確認是否處理公務資料，視需要改由機關統一採購或列入工具清冊管理。`],
+ ['g','使用規範：共用帳號也要守紅綠燈','科室共用的 AI 帳號，同樣不得輸入個資、機密或未公開政策；產出內容須人工查證。可對照林保署 AI 入口網的「使用紅綠燈」與「使用規範」。'],
+ ['', '清冊維護：'+noJoin+' 席缺加入日'+(pend.length?'，'+pend.length+' 席已邀請未加入':''),'建議補齊加入日期，並定期清查未啟用或閒置的席次，把授權調給有需要的單位。']];
+$('#tFinds').innerHTML=F.map(([c,h,s])=>`<div class="${c}"><b>${h}</b>${s}</div>`).join('');
+const order=['一層長官','保育企劃組','保育管理組','森林管理組','森林育樂組','森林產業組','集水區治理組','秘書室','人事室','政風室','署本部','宜蘭分署','新竹分署','南投分署','屏東分署','臺東分署','其他'];
+const U=[...order.filter(u=>units.has(u)),...[...units].filter(u=>!order.includes(u))];
+$('#tMtx').innerHTML='<thead><tr><th>單位</th>'+names.map(n=>`<th>${n}</th>`).join('')+'<th>合計</th></tr></thead><tbody>'+U.map(u=>{const c=names.map(n=>TOOLS.filter(r=>r[0]===u&&r[2]===n).length);return `<tr><td>${u}</td>${c.map(x=>x?`<td><b>${x}</b></td>`:'<td class="z">—</td>').join('')}<td><b>${c.reduce((a,b)=>a+b,0)}</b></td></tr>`}).join('')+'</tbody>';
+let tf='全部';const drawS=()=>{$('#tFil').innerHTML=['全部',...names].map(n=>`<button aria-pressed="${n===tf}" data-t="${n}">${n}${n==='全部'?'':'（'+by[n].length+'）'}</button>`).join('');
+ $('#tSeat').innerHTML=TOOLS.filter(r=>tf==='全部'||r[2]===tf).map(r=>`<tr><td>${r[0]}</td><td>${r[1]||'—'}</td><td>${r[2]}</td><td>${r[3]}</td><td>${fmt(r[4])}</td><td>${fmt(r[5])}</td><td>${r[6]||'—'}</td><td>${r[7]}</td></tr>`).join('')};
+drawS();$('#tFil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.t;drawS()});
+}
 }
 </script>
 </body>
