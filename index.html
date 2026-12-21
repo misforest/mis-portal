@@ -387,6 +387,7 @@ const ICON={
  risk:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M7 7h10"/><path d="M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg>',
  tools:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6M15 13h1"/></svg>',
  chart:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6"/><rect x="11" y="7" width="3" height="10"/><rect x="16" y="4" width="3" height="13"/></svg>',
+ gen:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/><path d="M14 3v5h5v3"/><path d="M9 13h4M9 17h2"/><path d="m18 14 .9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg>',
  doc:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
 };
 const S=[
@@ -398,6 +399,10 @@ const S=[
   desc:'本署採購的 AI 工具授權、席次分布與續約時程。',
   feat:['各工具授權席次與最近到期日','帳號歸屬與續約建議','各單位席次分布','授權明細（姓名遮罩、帳號不公開）'],
   who:'資訊科與主管',freq:'依 AI 工具彙整表更新',kw:'AI工具 ChatGPT Gamma Google Workspace GWS Canva 授權 席次 續約 到期 採購'},
+ {id:'gen',cat:'AI',name:'農業部AI公文生成測試站台',c:'#2d5f73',url:'https://moaai.imita.org/chat',
+  desc:'農業部的 AI 公文生成測試站台（農冠AI小幫手），內網地端服務、機敏資料不外流。',
+  feat:['以 AI 協助擬寫公文草稿','內網地端部署，資料不外流','使用前須以帳號、密碼與驗證碼登入','尚無帳號可於站台申請註冊'],
+  who:'測試同仁',freq:'測試期間開放',kw:'農業部 公文 生成 測試 農冠 小幫手 擬稿 地端 內網 moaai'},
  {id:'doc',cat:'AI',name:'AI 公文代理人試用結果',c:'#7a4b12',url:'https://claude.ai/artifact/NjXPHQv9exV8ik2ZUhgEN7',
   desc:'鴻海 AI 公文代理人教育訓練後的試用問卷與公文實測彙整。',
   feat:['試用問卷滿意度與節省時間統計','實測紀錄結果與問題類別分析','逐筆實測摘要','可即時更新最新回覆'],
